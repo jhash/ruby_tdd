@@ -62,14 +62,17 @@ module Minitest::OrderedSpecRunnableMethods # rubocop:disable Style/ClassAndModu
 end
 Minitest::Test.singleton_class.prepend(Minitest::OrderedSpecRunnableMethods)
 
-# progress bar style
-# Minitest::Reporters.use!
-#
-# individual specs listed out
-Minitest::Reporters.use! Minitest::Reporters::SpecReporterWithoutNumericPrefix.new
+# Ruby LSP / Cursor test runs set ENV["RUBY_LSP_TEST_RUNNER"] and preload their Minitest reporter.
+# minitest-reporters' SpecReporter would stack with the default ProgressReporter, producing noisy
+# mixed output in the Test Results panel—so skip custom reporters and let the LSP own the stack.
+ruby_lsp_minitest =
+  !ENV.fetch("RUBY_LSP_TEST_RUNNER", "").empty? ||
+  $LOADED_FEATURES.any? { |path| path.include?("ruby_lsp/test_reporters/minitest_reporter") }
 
-# simple dots, all text colored with result color
-# Minitest::Reporters.use! [Minitest::Reporters::DefaultReporter.new(color: true)]
+unless ruby_lsp_minitest
+  # Individual specs, sorted suites/methods, stripped test_NNNN_ prefix (see README).
+  Minitest::Reporters.use!(Minitest::Reporters::SpecReporterWithoutNumericPrefix.new)
+end
 
 TEST_TMP_ROOT = File.expand_path("tmp", __dir__)
 
