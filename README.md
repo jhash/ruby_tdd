@@ -1,6 +1,6 @@
-# minitest
+# ruby_tdd
 
-Ruby practice project using [Minitest](https://github.com/minitest/minitest), [minitest-reporters](https://github.com/minitest-reporters/minitest-reporters), and [Sorbet](https://sorbet.org/).
+Opinionated base setup for plain Ruby projects using [Minitest](https://github.com/minitest/minitest), [minitest-reporters](https://github.com/minitest-reporters/minitest-reporters), and [Sorbet](https://sorbet.org/).
 
 ## Setup
 
@@ -30,7 +30,7 @@ rake "test[test/tamagotchi/dog_test.rb]"
 rake "test[test/tamagotchi/dog_test.rb,test/tamagotchi/pet_test.rb]"
 
 # Shorter names resolve under test/
-rake "test[tamagotchi/pet_test.rb]"
+rake "test[tamagotchi/pet_test.rb]"s
 
 # Env form
 TEST=tamagotchi/pet_test.rb rake test
